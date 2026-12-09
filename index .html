@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Life Area Communication Strategies &amp; Resources Hub — 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fec34e;
+    --surface: #fdb830;
+    --surface2: #fdb010;
+    --border: rgba(15,56,90,0.15);
+    --navy: #0f385a;
+    --navy-mid: #0f385a;
+    --navy-light: #0083ad;
+    --navy-dim: rgba(15,56,90,0.65);
+    --navy-muted: rgba(15,56,90,0.42);
+    --text: #0f385a;
+    --text-dim: #0f385a;
+    --text-muted: rgba(15,56,90,0.45);
+    --gold: #0f385a;
+    --gold-light: #0f385a;
+    --gold-dim: rgba(15,56,90,0.08);
+    --accent: #0083ad;
+    --accent2: #72bf44;
+    --tab-csw: #72bf44;
+    --tab-cc: #0083ad;
+    --tab-osl: #ab218e;
+    --tab-ath: #f15b4e;
+    --tab-fye: #0f385a;
+    --tab-ccp: #0083ad;
+    --tab-rl: #ab218e;
+    --tab-sdcr: #f15b4e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: relative;
+    padding: 70px 60px 56px;
+    border-bottom: 2px solid rgba(15,56,90,0.2);
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  .header-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 80% 50%, rgba(245,230,66,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 40%, rgba(245,230,66,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .header-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    opacity: 0.75;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span { color: var(--bg); }
+
+  .header-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: rgba(245,230,66,0.12);
+    border: 1px solid rgba(245,230,66,0.25);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 230px;
+  }
+
+  /* ── QUICK LINKS STRIP ── */
+  .quick-strip {
+    background: var(--navy-mid);
+    border-bottom: 2px solid rgba(15,56,90,0.3);
+    padding: 16px 60px;
+  }
+
+  .quick-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .strip-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+    margin-right: 6px;
+  }
+
+  .strip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .strip-btn.primary {
+    background: rgba(245,230,66,0.15);
+    border-color: rgba(245,230,66,0.3);
+    color: var(--bg);
+  }
+  .strip-btn.primary:hover { background: rgba(245,230,66,0.25); }
+
+  .strip-btn.secondary {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.65);
+  }
+  .strip-btn.secondary:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  .strip-btn.coming-soon {
+    opacity: 0.35;
+    cursor: default;
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 60px 100px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--navy-dim);
+    margin-bottom: 28px;
+  }
+
+  /* ── LANDING SECTION ── */
+  .landing-section { margin-bottom: 60px; }
+
+  .strategy-intro {
+    background: rgba(15,56,90,0.06);
+    border: 1px solid rgba(15,56,90,0.15);
+    border-left: 4px solid var(--navy);
+    border-radius: 0 12px 12px 0;
+    padding: 26px 30px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+
+  /* ── DELIVERABLES GRID ── */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .deliverable-card {
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(15,56,90,0.12);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .deliverable-card:hover {
+    border-color: rgba(15,56,90,0.3);
+    background: rgba(255,255,255,0.65);
+  }
+
+  .deliverable-icon { font-size: 20px; margin-bottom: 10px; }
+
+  .deliverable-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .deliverable-desc {
+    font-size: 12.5px;
+    color: var(--navy-dim);
+    line-height: 1.6;
+  }
+
+  /* ── SIG EVENT NOTE ── */
+  .sig-event-note {
+    background: rgba(15,56,90,0.07);
+    border: 1px solid rgba(15,56,90,0.2);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 12.5px;
+    color: var(--navy-mid);
+    line-height: 1.75;
+  }
+  .sig-event-note strong { color: var(--navy); }
+
+  /* ── RESOURCES ── */
+  .resources-section { margin-bottom: 60px; }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+  }
+
+  .resource-card {
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(15,56,90,0.12);
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .resource-card:hover:not(.placeholder) {
+    border-color: rgba(15,56,90,0.3);
+    background: rgba(255,255,255,0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(15,56,90,0.12);
+  }
+  .resource-card.placeholder { opacity: 0.5; cursor: default; }
+
+  .resource-icon { font-size: 18px; margin-bottom: 8px; }
+
+  .resource-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .resource-desc {
+    font-size: 11.5px;
+    color: var(--navy-dim);
+  }
+
+  .resource-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 100px;
+  }
+
+  .badge-soon { background: rgba(15,56,90,0.08); color: var(--navy-dim); }
+  .badge-ai { background: rgba(15,107,58,0.12); color: #0f6b3a; }
+
+  /* ── TABS ── */
+  .tabs-wrapper { margin-bottom: 60px; }
+
+  .tab-nav {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid rgba(15,56,90,0.2);
+    margin-bottom: 0;
+  }
+
+  .tab-btn {
+    padding: 11px 17px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--navy-muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .tab-btn:hover {
+    color: var(--navy-mid);
+    background: rgba(15,56,90,0.05);
+  }
+
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--tab-color);
+    background: rgba(15,56,90,0.04);
+    font-weight: 600;
+  }
+
+  .tab-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--tab-color);
+    flex-shrink: 0;
+  }
+
+  /* ── TAB PANE ── */
+  .tab-pane {
+    display: none;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(15,56,90,0.12);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    padding: 32px 32px 36px;
+    animation: fadeIn 0.22s ease;
+  }
+  .tab-pane.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(15,56,90,0.12);
+  }
+
+  .tab-accent-bar {
+    width: 4px;
+    min-height: 60px;
+    border-radius: 2px;
+    background: var(--tab-color);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .tab-office-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .tab-strategy-goal {
+    font-size: 13px;
+    color: var(--navy-dim);
+    font-style: italic;
+  }
+
+  .tab-strategy-goal strong {
+    color: var(--tab-color);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── BOOK MEETING BUTTON ── */
+  .book-meeting-banner {
+    margin-bottom: 24px;
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .book-meeting-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .book-meeting-text strong {
+    color: var(--bg);
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .book-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    color: var(--navy);
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .book-btn:hover {
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15,56,90,0.3);
+  }
+
+  /* ── PHASE CHECKLIST ── */
+  .phase-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .phase-grid { grid-template-columns: 1fr; }
+  }
+
+  .phase-block {
+    background: rgba(15,56,90,0.04);
+    border: 1px solid rgba(15,56,90,0.1);
+    border-radius: 10px;
+    padding: 18px 18px 20px;
+  }
+
+  .phase-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--tab-color, var(--navy));
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phase-label::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 2px;
+    background: var(--tab-color, var(--navy));
+    border-radius: 2px;
+  }
+
+  .phase-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* ── TAB BODY ── */
+  .tab-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 768px) {
+    .tab-body { grid-template-columns: 1fr; }
+    .header-grid { grid-template-columns: 1fr; }
+    .header-cta { display: none; }
+    .site-header, .quick-strip, .page-body { padding-left: 24px; padding-right: 24px; }
+    .tab-pane { padding: 22px; }
+  }
+
+  /* ── INSET BOXES ── */
+  .inset-box {
+    background: rgba(15,56,90,0.04);
+    border: 1px solid rgba(15,56,90,0.1);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+
+  .inset-box.span-full { grid-column: 1 / -1; }
+
+  .inset-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--navy-muted);
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inset-label::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 1px;
+    background: var(--tab-color, var(--navy));
+  }
+
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .checklist li {
+    font-size: 13px;
+    color: var(--navy-mid);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .checklist li::before {
+    content: '◇';
+    position: absolute;
+    left: 0;
+    color: var(--tab-color, var(--navy));
+    font-size: 9px;
+    top: 4px;
+  }
+
+  .events-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .event-chip {
+    background: rgba(15,56,90,0.07);
+    border: 1px solid rgba(15,56,90,0.12);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--navy-mid);
+  }
+
+  .new-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .action-item {
+    background: rgba(15,56,90,0.04);
+    border: 1px solid rgba(15,56,90,0.1);
+    border-left: 3px solid var(--tab-color, var(--navy));
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--navy-mid);
+    line-height: 1.5;
+  }
+
+  /* ── BUTTON ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-yellow {
+    background: var(--bg);
+    color: var(--navy);
+  }
+  .btn-yellow:hover { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+
+  .btn-outline-light {
+    background: rgba(245,230,66,0.1);
+    border: 1px solid rgba(245,230,66,0.25);
+    color: rgba(255,255,255,0.8);
+  }
+  .btn-outline-light:hover { background: rgba(245,230,66,0.18); color: #fff; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid rgba(15,56,90,0.15);
+    margin: 48px 0;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--navy);
+    border-top: 2px solid rgba(15,56,90,0.3);
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="header-bg"></div>
+  <div class="header-grid">
+    <div>
+      <div class="eyebrow">Dean of Students · AUC Student Life Area · Spring 2027 – Fall 2027</div>
+      <h1>Student Life Area Communication<br><span>Strategies &amp; Resources Hub</span></h1>
+      <div class="header-meta">
+        <span class="meta-pill">Spring 2027</span>
+        <span class="meta-pill">Fall 2027</span>
+        <span class="meta-pill">8 Offices</span>
+        <span class="meta-pill">Awareness · Engagement · Visibility</span>
+      </div>
+    </div>
+    <div class="header-cta">
+      <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="btn btn-yellow">📅 Book a Strategy Meeting</a>
+      <a href="https://ntnour.github.io/AUCDOSINTERNAL/design-request.html" target="_blank" class="btn btn-outline-light">🎨 Design Request</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══ QUICK STRIP ══ -->
+<div class="quick-strip">
+  <div class="quick-strip-inner">
+    <span class="strip-label">Quick Links</span>
+    <a href="https://docs.google.com/spreadsheets/d/1lICIAxOtuxai4hmTYNFmwSegt8XQNc_G/edit?usp=sharing&amp;ouid=107982629189832631824&amp;rtpof=true&amp;sd=true" target="_blank" class="strip-btn primary">🗓️ Master Calendar</a>
+    <a href="https://ntnour.github.io/AUCDOSINTERNAL/design-request.html" target="_blank" class="strip-btn primary">🎨 Design Request</a>
+    <a href="https://ntnour.github.io/AUCDOSINTERNAL/newsletter.html" target="_blank" class="strip-btn primary">✉️ Newsletter</a>
+    <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="strip-btn primary">📅 Book Meeting</a>
+    <a href="https://www.aucegypt.edu/services/communications/editorial-style-guide" target="_blank" class="strip-btn primary">📖 Editorial Style Guide</a>
+    <a href="https://ntnour.github.io/AUCCommunicatorsProgram/" target="_blank" class="strip-btn primary">🎓 Communicators Program</a>
+    <a href="https://drive.google.com/drive/folders/1IkyakS-Jib_X4652zxAjeALGydbPV-al?usp=sharing" target="_blank" class="strip-btn primary">🖼️ Area Visuals Drive</a>
+    <a href="https://drive.google.com/drive/folders/1FoWEDIq_UOWeE5iGBK2GERAXWyjmN9Z4?usp=sharing" target="_blank" class="strip-btn primary">📊 4-Year Report Data Drive</a>
+  </div>
+</div>
+
+<!-- ══ PAGE BODY ══ -->
+<main class="page-body">
+
+  <!-- AREA STRATEGY -->
+  <section class="landing-section">
+    <div class="section-title">Area-Wide Strategy — Spring &amp; Fall 2027</div>
+    <div class="section-sub">Applies to all offices under the Student Life Area · Dean of Students · Spring 2027 – Fall 2027</div>
+
+    <div class="strategy-intro">
+      Our strategy this year focuses on three pillars: <strong>increasing awareness</strong>, deepening <strong>engagement</strong>, and expanding the <strong>visibility</strong> of every office and their programs across all student-facing channels — Instagram, LinkedIn, TikTok, and the AUC website.
+    </div>
+
+    <div class="section-title" style="font-size:1.1rem; margin-bottom:16px;">DOS Core Deliverables — All Offices</div>
+    <div class="deliverables-grid">
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🏁</div>
+        <div class="deliverable-title">End of Year Campaign</div>
+        <div class="deliverable-desc">Collaborative cross-office campaign to close the academic year with visibility and impact.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🌐</div>
+        <div class="deliverable-title">Webpage Updates & Optimization</div>
+        <div class="deliverable-desc">Submit all updates via the Asana request form. Review and optimize existing pages for clarity and accessibility.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📰</div>
+        <div class="deliverable-title">Newsletter — Twice per Semester</div>
+        <div class="deliverable-desc">Submit content through the Newsletter Submission portal by the stated deadlines each semester.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📌</div>
+        <div class="deliverable-title">Bulletin Boards — Monthly</div>
+        <div class="deliverable-desc">Design and submit bulletin board content once per month per stated deadlines.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🎉</div>
+        <div class="deliverable-title">Signature Events Protocol</div>
+        <div class="deliverable-desc">Share master design for review. Notify DOS, MarComm, AUCTV & The Caravan at least 2 weeks in advance. AUC Connect page: 1 month in advance. Set satisfaction survey. Include in newsletter and bulletin board. Post live coverage and post-event recap video. Update archive.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📱</div>
+        <div class="deliverable-title">DOS Content Strategy — Social</div>
+        <div class="deliverable-desc">A collaborative content series per office across Instagram, LinkedIn, TikTok, and the AUC website to increase awareness and engagement.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🎓</div>
+        <div class="deliverable-title">Co-Curriculum Program for Communicators</div>
+        <div class="deliverable-desc">New program offering communication training and AUC branding/policy onboarding for student workers across all offices.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📊</div>
+        <div class="deliverable-title">4-Year Report</div>
+        <div class="deliverable-desc">Compile and produce the area's 4-year impact report with data, visuals, and narrative.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🤝</div>
+        <div class="deliverable-title">Collaborations</div>
+        <div class="deliverable-desc">Cross-office and cross-department content collaborations to amplify reach and cohesion.</div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🖥️</div>
+        <div class="deliverable-title">Visual Assets</div>
+        <div class="deliverable-desc">TV displays, marketing materials, and physical/digital visual assets that feature the area's work.</div>
+      </div>
+
+    </div>
+
+    <div class="sig-event-note">
+      <strong>📣 Signature Events — Standard Protocol:</strong><br>
+      Share event master design with DOS for review → notify <strong>DOS, MarComm, AUCTV & The Caravan at least 2 weeks in advance</strong> → AUC Connect page created <strong>at least 1 month in advance</strong> → set up satisfaction survey → include in area newsletter &amp; monthly bulletin board per deadlines → post live coverage → share <strong>post-event recap video with DOS as collaborators on Instagram</strong> and send video to DOS for other uses → update the event archive.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- RESOURCES HUB -->
+  <section class="resources-section">
+    <div class="section-title">Resources Hub</div>
+    <div class="section-sub">Tools, assets, and references available to all offices</div>
+
+    <div class="resources-grid">
+
+      <a href="https://docs.google.com/spreadsheets/d/1lICIAxOtuxai4hmTYNFmwSegt8XQNc_G/edit?usp=sharing&amp;ouid=107982629189832631824&amp;rtpof=true&amp;sd=true" target="_blank" class="resource-card">
+        <div class="resource-icon">🗓️</div>
+        <div class="resource-name">Master Calendar</div>
+        <div class="resource-desc">Spring &amp; Fall 2027 calendar on Google Sheets</div>
+      </a>
+
+      <a href="https://ntnour.github.io/AUCDOSINTERNAL/design-request.html" target="_blank" class="resource-card">
+        <div class="resource-icon">🎨</div>
+        <div class="resource-name">Design Request</div>
+        <div class="resource-desc">Submit design requests & track deliverables</div>
+      </a>
+
+      <a href="https://ntnour.github.io/AUCDOSINTERNAL/newsletter.html" target="_blank" class="resource-card">
+        <div class="resource-icon">✉️</div>
+        <div class="resource-name">Newsletter Submission</div>
+        <div class="resource-desc">Submit newsletter content here</div>
+      </a>
+
+      <a href="https://ntnour.github.io/AUCCommunicatorsProgram/" target="_blank" class="resource-card">
+        <div class="resource-icon">🎓</div>
+        <div class="resource-name">Communicators Program</div>
+        <div class="resource-desc">Training &amp; onboarding for student communicators</div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/1IkyakS-Jib_X4652zxAjeALGydbPV-al?usp=sharing" target="_blank" class="resource-card">
+        <div class="resource-icon">🖼️</div>
+        <div class="resource-name">Area Visuals Drive</div>
+        <div class="resource-desc">Student Life Area visuals &amp; assets</div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/14F6ZJ3wyv25dpDOz_dIBm6UP6ayFIw3y?usp=drive_link" target="_blank" class="resource-card">
+        <div class="resource-icon">🎨</div>
+        <div class="resource-name">Branding Manual</div>
+        <div class="resource-desc">Logo, color, and brand usage guidelines</div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/12SzalQN_hx35d2AsSxSYUY6zlCuJBu44" target="_blank" class="resource-card">
+        <div class="resource-icon">🔤</div>
+        <div class="resource-name">Fonts</div>
+        <div class="resource-desc">Approved AUC typeface downloads</div>
+      </a>
+
+      <a href="https://www.aaiscloud.com/AmericanUCairo/default.aspx?home" target="_blank" class="resource-card">
+        <div class="resource-icon">🎥</div>
+        <div class="resource-name">Book Tripods & Banners</div>
+        <div class="resource-desc">Equipment booking via AAIS Cloud</div>
+      </a>
+
+      <a href="https://docs.google.com/spreadsheets/d/1goUbiZld1ljJvrkeNSHMBq7rygWg4Bvrjv4c2j1oTn0/edit?usp=sharing" target="_blank" class="resource-card">
+        <div class="resource-icon">📷</div>
+        <div class="resource-name">Photographer Freelance List</div>
+        <div class="resource-desc">Approved photographer contacts</div>
+      </a>
+
+      <a href="https://docs.google.com/spreadsheets/d/1ENJgiDaaEay-AxDiQD-V9lLTlamX5wz9OFGM23D4FiI/edit?usp=sharing" target="_blank" class="resource-card">
+        <div class="resource-icon">🖌️</div>
+        <div class="resource-name">Graphic Designer Freelance List</div>
+        <div class="resource-desc">Approved graphic designer contacts</div>
+      </a>
+
+      <a href="https://docs.google.com/spreadsheets/d/1Nlzvw3Ct_igJ5oHfUpDJxY9tNhKO_86aTCyrLkfxXkk/edit?usp=sharing" target="_blank" class="resource-card">
+        <div class="resource-icon">🎬</div>
+        <div class="resource-name">Videographer Freelance List</div>
+        <div class="resource-desc">Approved videographer contacts</div>
+      </a>
+
+      <a href="https://www.aucegypt.edu/services/communications/editorial-style-guide" target="_blank" class="resource-card">
+        <div class="resource-icon">📖</div>
+        <div class="resource-name">Editorial Style Guide</div>
+        <div class="resource-desc">AUC writing &amp; editorial standards</div>
+      </a>
+
+      <a href="https://form.asana.com/?k=VDkSZp8Qdmc_mAVaLG8IlA&d=947844111644754" target="_blank" class="resource-card">
+        <div class="resource-icon">🌐</div>
+        <div class="resource-name">Website Request Form</div>
+        <div class="resource-desc">Training &amp; page update requests via Asana</div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/1S5HQ2fWvcsuwpvyhBGRLsCfcmwX1kWwQ?usp=drive_link" target="_blank" class="resource-card">
+        <div class="resource-icon">📷</div>
+        <div class="resource-name">General Photo Library</div>
+        <div class="resource-desc">100+ approved AUC photos</div>
+      </a>
+
+      <a href="https://gemini.google.com/gem/6029333fa26c?usp=sharing" target="_blank" class="resource-card" style="border-color: rgba(15,107,58,0.25); background: rgba(15,107,58,0.05);">
+        <div class="resource-badge badge-ai">AI Tool</div>
+        <div class="resource-icon">🤖</div>
+        <div class="resource-name">AUC Editorial Bot</div>
+        <div class="resource-desc">AI assistant trained on AUC's style guide, brand voice & grammar rules. Save time on content review & creation.</div>
+      </a>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- OFFICE TABS -->
+  <section class="tabs-wrapper">
+    <div class="section-title">Office Strategies</div>
+    <div class="section-sub">Select an office to view its Spring &amp; Fall 2027 communication strategy, phased checklist, and action items</div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" style="--tab-color: var(--tab-csw)" onclick="switchTab('csw', this)">
+        <span class="tab-dot"></span> Student Wellbeing
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-cc)" onclick="switchTab('cc', this)">
+        <span class="tab-dot"></span> Career Center
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-osl)" onclick="switchTab('osl', this)">
+        <span class="tab-dot"></span> Student Life
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-ath)" onclick="switchTab('ath', this)">
+        <span class="tab-dot"></span> Athletics
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-fye)" onclick="switchTab('fye', this)">
+        <span class="tab-dot"></span> First Year Program
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-ccp)" onclick="switchTab('ccp', this)">
+        <span class="tab-dot"></span> Co-Curricular
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-rl)" onclick="switchTab('rl', this)">
+        <span class="tab-dot"></span> Residential Life
+      </button>
+      <button class="tab-btn" style="--tab-color: var(--tab-sdcr)" onclick="switchTab('sdcr', this)">
+        <span class="tab-dot"></span> Student Development
+      </button>
+    </div>
+
+    <!-- ═══ CSW ═══ -->
+    <div id="tab-csw" class="tab-pane active" style="--tab-color: var(--tab-csw)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Center for Student Wellbeing</div>
+          <div class="tab-strategy-goal">Goal: <strong>Increase awareness of mental wellbeing practices and services</strong> through engaging, human-centered content</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="events-list">
+            <span class="event-chip">🧠 Mental Health Week</span>
+            <span class="event-chip">♿ Int'l Day for Persons with Disability</span>
+            <span class="event-chip">🎨 Paint It Out Loud</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Engaging reels highlighting services and programs</li>
+            <li>Awareness posts and educational carousels</li>
+            <li>Hire a work-study student; onboard over summer with existing content</li>
+            <li>Develop content plan for Fall 26 together with DOS</li>
+            <li>Post-event recap videos (landscape + portrait)</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for workshops and events</li>
+                <li>Book tripods for MHW campaign</li>
+                <li>Submit website updates via Asana</li>
+                <li>Email MHW and IDPWD agenda & theme to MarComm, AUCTV, and The Caravan</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work to identify opportunities for improvement</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for workshops and events</li>
+                <li>Book tripods for MHW campaign</li>
+                <li>Submit website updates via Asana</li>
+                <li>Email MHW and IDPWD agenda & theme to MarComm, AUCTV, and The Caravan</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work to identify opportunities for improvement</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Produce more content highlighting services and programs — reels, carousels, and web features</div>
+            <div class="action-item">Build a structured content plan featuring mental wellbeing practices relevant to AUC student life</div>
+            <div class="action-item">Hire and onboard a work-study communicator through the Co-Curriculum Program for Communicators</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ CAREER CENTER ═══ -->
+    <div id="tab-cc" class="tab-pane" style="--tab-color: var(--tab-cc)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Career Center</div>
+          <div class="tab-strategy-goal">Goal: <strong>Increase awareness and engagement</strong> through student-generated content and strategic event marketing</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="events-list">
+            <span class="event-chip">🤝 Employment Fair</span>
+            <span class="event-chip">💬 Career Circles</span>
+            <span class="event-chip">🎤 Mock Interview Week</span>
+            <span class="event-chip">🔄 Co-op Program</span>
+            <span class="event-chip">👔 Job Shadowing</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Career Circles interview series content</li>
+            <li>Semester-long career tips series</li>
+            <li>Student-generated content from programs and experiences</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; onboard over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Launch new event content — Career Circles interview series, semester-long tips, student stories from programs</div>
+            <div class="action-item">Build brand assets and increase collaborative, student-focused content</div>
+            <div class="action-item">More student-generated content spotlighting co-op, job shadowing, and alumni outcomes</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ OSL ═══ -->
+    <div id="tab-osl" class="tab-pane" style="--tab-color: var(--tab-osl)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Office of Student Life</div>
+          <div class="tab-strategy-goal">Goal: <strong>Awareness, engagement, student-generated content</strong>, and new web presence for clubs and student government</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="events-list">
+            <span class="event-chip">🎪 Clubs Fair</span>
+            <span class="event-chip">📣 Recruitment Week</span>
+            <span class="event-chip">🏛️ Annual Symposium</span>
+            <span class="event-chip">🎨 Paint It Out Loud</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Student-generated content: clubs work, advisor spotlights, upcoming events</li>
+            <li>"Important to know" info series for students</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+            <li>Post-event recap videos for all signature events</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan content collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Launch student-generated content series: clubs in action, advisor features, key student information</div>
+            <div class="action-item">Build and launch Student Government webpages — coordinate with DOS for design and content requirements</div>
+            <div class="action-item">Develop new club-specific web pages in coordination with the OSL team and DOS</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ ATHLETICS ═══ -->
+    <div id="tab-ath" class="tab-pane" style="--tab-color: var(--tab-ath)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Athletics</div>
+          <div class="tab-strategy-goal">Goal: <strong>More cohesive announcements, greater athlete visibility</strong>, and increased Eagles League participation</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Teams-generated content showcasing athletes and programs</li>
+            <li>Eagles League: awareness, engagement, and registration campaigns</li>
+            <li>More accessible announcements for services and schedules</li>
+            <li>Cohesive brand voice across all athletics communications</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="events-list" style="margin-bottom:14px;">
+            <span class="event-chip">🦅 Eagles League</span>
+            <span class="event-chip">🏆 Varsity League</span>
+          </div>
+          <div class="checklist">
+            <li>Master event design shared with DOS for review</li>
+            <li>DOS, MarComm, AUCTV, Caravan notified 2+ weeks in advance</li>
+            <li>AUC Connect page created 1+ month in advance</li>
+            <li>Post-event recap videos — landscape and portrait</li>
+            <li>Archive updated post-event</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Develop a structured announcements strategy — consistent voice, channels, and cadence for all Athletics communications</div>
+            <div class="action-item">Eagles League &amp; Varsity League: dedicated campaigns covering announcements, registration, match coverage, and results</div>
+            <div class="action-item">Launch team and athlete-generated content: match highlights, training insights, team spotlights</div>
+            <div class="action-item">Eagles League campaign: dedicated awareness, registration drive, and ongoing engagement content throughout the semester</div>
+            <div class="action-item">Improve accessibility and clarity of services announcements for students</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ FYE ═══ -->
+    <div id="tab-fye" class="tab-pane" style="--tab-color: var(--tab-fye)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">First Year Program</div>
+          <div class="tab-strategy-goal">Goal: <strong>Year-round awareness and engagement</strong> with incoming and current students throughout their journey</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Peer leader and freshman-generated content</li>
+            <li>Increased awareness of new FYE offerings and programs</li>
+            <li>Year-long engagement — not just orientation week</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="checklist">
+            <li>Master event design shared with DOS for review</li>
+            <li>DOS, MarComm, AUCTV, Caravan notified 2+ weeks in advance</li>
+            <li>AUC Connect page created 1+ month in advance</li>
+            <li>Post-event recap videos — landscape and portrait</li>
+            <li>Archive updated post-event</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Build a peer leader and freshman content series — authentic student voices documenting the first-year experience</div>
+            <div class="action-item">Increase visibility of new FYE program offerings through targeted content and web updates</div>
+            <div class="action-item">Develop a year-long content calendar — extend engagement beyond orientation to include fall, spring, and transition milestones</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ CCP ═══ -->
+    <div id="tab-ccp" class="tab-pane" style="--tab-color: var(--tab-ccp)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Co-Curricular Program</div>
+          <div class="tab-strategy-goal">Goal: <strong>Awareness and visibility</strong> through student-centric content and an updated digital presence</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>Student-centric posting — student voices, experiences, and achievements</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+            <li>Post-event recap videos for signature events</li>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="checklist">
+            <li>Master event design shared with DOS for review</li>
+            <li>DOS, MarComm, AUCTV, Caravan notified 2+ weeks in advance</li>
+            <li>AUC Connect page created 1+ month in advance</li>
+            <li>Post-event recap videos — landscape and portrait</li>
+            <li>Archive updated post-event</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Develop a content strategy centered on student voices — testimonials, impact stories, program highlights</div>
+            <div class="action-item">Build and launch the CCP website with program information, registration details, and student resources</div>
+            <div class="action-item">Coordinate with DOS on a dedicated launch campaign for the new website and program offerings</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ RESIDENTIAL LIFE ═══ -->
+    <div id="tab-rl" class="tab-pane" style="--tab-color: var(--tab-rl)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Office of Residential Life</div>
+          <div class="tab-strategy-goal">Goal: <strong>Awareness, engagement, and setting the tone for the new residence halls</strong> — efficient service visibility, online booking access, and a strong community presence</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events</div>
+          <div class="events-list">
+            <span class="event-chip">🌙 Midnight Breakfast</span>
+            <span class="event-chip">🎄 Christmas Carnival</span>
+            <span class="event-chip">🌙 Ramadan Night</span>
+            <span class="event-chip">🗺️ Cairo Trips</span>
+            <span class="event-chip">🍳 Cooking Class</span>
+            <span class="event-chip">⭐ RA Program</span>
+            <span class="event-chip">🏠 New Dorms Marketing</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>New content series capturing residential life experiences</li>
+            <li>Student-generated content from residents and RAs</li>
+            <li>Res halls campaign to build community and awareness</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+            <li>Post-event recap videos for signature events</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Develop a new content series capturing day-to-day residential life — RA spotlights, resident stories, community moments</div>
+            <div class="action-item">Launch more student-generated content: residents sharing their experience living on campus</div>
+            <div class="action-item">Res halls campaign: set the tone for the new residence halls with a dedicated launch campaign across social media and digital channels</div>
+            <div class="action-item">New dorms marketing: promote the new residence halls — features, booking, and move-in — across social, web, and on-campus visuals</div>
+            <div class="action-item">StarRez website revamp — coordinate with DOS and web team to improve booking access, service visibility, and overall user experience</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══ SDCR ═══ -->
+    <div id="tab-sdcr" class="tab-pane" style="--tab-color: var(--tab-sdcr)">
+      <div class="tab-header">
+        <div class="tab-accent-bar"></div>
+        <div>
+          <div class="tab-office-name">Student Development & Community Relations</div>
+          <div class="tab-strategy-goal">Goal: <strong>Launch the Student Leaders Institute, increase visibility of the Student Ambassadors Program</strong>, and raise awareness of conduct policies and procedures</div>
+        </div>
+      </div>
+
+      <div class="book-meeting-banner">
+        <div class="book-meeting-text">
+          <strong>📅 Ready to plan Spring &amp; Fall 2027?</strong>
+          Book a strategy meeting to align on your communication plan, review what's missing on your website, and map out next steps.
+        </div>
+        <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="book-btn">Book Strategy Meeting →</a>
+      </div>
+
+      <div class="tab-body">
+
+        <div class="inset-box">
+          <div class="inset-label">Signature Events & Programs</div>
+          <div class="events-list">
+            <span class="event-chip">🌟 Student Leaders Institute (SLI)</span>
+            <span class="event-chip">🤝 Student Ambassadors Program</span>
+            <span class="event-chip">📋 Conduct Awareness Campaigns</span>
+          </div>
+        </div>
+
+        <div class="inset-box">
+          <div class="inset-label">Content Strategy Focus</div>
+          <div class="checklist">
+            <li>SLI launch campaign — build anticipation, document the program, celebrate participants</li>
+            <li>Student Ambassadors content plan — spotlights, behind-the-scenes, and impact stories</li>
+            <li>Conduct policies awareness content — clear, accessible, student-friendly formats</li>
+            <li>Engaging reels, awareness posts, and carousels</li>
+            <li>Hire a work-study student; start over summer, build Spring &amp; Fall 2027 plans with DOS</li>
+            <li>Post-event recap videos for signature events</li>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">🌸 Spring 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="inset-box span-full">
+          <div class="inset-label">🍂 Fall 2027 Checklist — Phased</div>
+          <div class="phase-grid">
+            <div class="phase-block">
+              <div class="phase-label">Phase 1</div>
+              <div class="phase-title">🌱 Before Semester</div>
+              <ul class="checklist">
+                <li>Visuals consultation with DOS</li>
+                <li>Work on strategy & communication plan</li>
+                <li>Create AUC Connect links for events</li>
+                <li>Submit website updates via Asana</li>
+                <li>Share events & campaigns timeline with DOS</li>
+                <li>Discuss signature events strategy (at least 1 month in advance)</li>
+                <li>Plan collaborations and contact partners</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 2</div>
+              <div class="phase-title">📣 During Semester</div>
+              <ul class="checklist">
+                <li>Submit two newsletter features per semester</li>
+                <li>Produce monthly bulletin board content</li>
+                <li>Announce events across communication outlets</li>
+                <li>Document events: live coverage and photography</li>
+                <li>Content creation and publishing per content plan</li>
+                <li>Collaborate with DOS and other offices on shared content</li>
+                <li>Share post-event recap videos with DOS as collaborators</li>
+              </ul>
+            </div>
+            <div class="phase-block">
+              <div class="phase-label">Phase 3</div>
+              <div class="phase-title">📦 End of Semester</div>
+              <ul class="checklist">
+                <li>Update the visuals archive</li>
+                <li>Submit any remaining website updates</li>
+                <li>Review work and identify improvement opportunities</li>
+                <li>Review satisfaction survey data and analytics</li>
+                <li>Document lessons learned for next semester</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box span-full">
+          <div class="inset-label">New Action Items — Spring &amp; Fall 2027</div>
+          <div class="new-actions">
+            <div class="action-item">Launch the Student Leaders Institute (SLI) with a full campaign — pre-launch awareness, application drive, program documentation, and participant celebration content</div>
+            <div class="action-item">Webpage revamp — coordinate with DOS to update and refresh the office's web presence with current programs, resources, and clear navigation</div>
+            <div class="action-item">Build a dedicated Student Ambassadors content plan — regular spotlights, program highlights, and student-generated content to grow visibility and interest</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-text">© 2027 Dean of Students · AUC Student Life Area · Communication Strategies &amp; Resources Hub</div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="https://ntnour.github.io/AUCDOSINTERNAL/design-request.html" target="_blank" class="strip-btn secondary" style="font-size:11px;">🎨 Design Request</a>
+    <a href="https://ntnour.github.io/AUCDOSINTERNAL/newsletter.html" target="_blank" class="strip-btn secondary" style="font-size:11px;">✉️ Newsletter</a>
+    <a href="https://ntnour.github.io/AUCCommunicatorsProgram/" target="_blank" class="strip-btn secondary" style="font-size:11px;">🎓 Communicators</a>
+    <a href="https://calendar.app.google/PPSXX43PFumwNHmR8" target="_blank" class="strip-btn primary" style="font-size:11px;">📅 Book Meeting</a>
+  </div>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
